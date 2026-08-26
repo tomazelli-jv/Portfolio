@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomaz.dev | Portfólio de João Victor Tomazelli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-background" id="pageBackground"></div>
+  <div class="page-overlay"></div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="#home">Tomaz.dev</a>
+      <nav class="navigation" aria-label="Menu principal">
+        <a href="#home">Início</a>
+        <a href="#projects">Projetos</a>
+        <a href="#about">Sobre</a>
+        <a href="#contact">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="container hero-content">
+        <span class="eyebrow">Desenvolvedor Fullstack</span>
+        <h1 id="heroTitle">João Victor <span>Tomazelli</span></h1>
+        <p class="hero-copy">Sistemas completos com foco em backend, banco de dados e frontend — performance e arquitetura que resolvem problemas reais.</p>
+        <a class="btn primary-btn" href="#projects">Ver Projetos</a>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="container section-grid">
+        <div class="section-text">
+          <p class="section-label">Sobre</p>
+          <h2 id="aboutTitle">Resolvo desafios reais com precisão técnica.</h2>
+          <p>Como desenvolvedor fullstack, entrego soluções robustas que unem backend estruturado, bancos de dados inteligentes e interfaces modernas. Trabalho com JavaScript, TypeScript e C#, desenvolvendo aplicações com React e Angular, e conectando dados com Postgres, SQL Server e MySQL. Minha abordagem se concentra em arquitetura escalável, segurança, performance operacional e versionamento com Git.</p>
+          <ul>
+            <li><strong>Backend:</strong> APIs resilientes e serviços escaláveis.</li>
+            <li><strong>Banco de dados:</strong> modelagem eficiente e integridade dos dados.</li>
+            <li><strong>Arquitetura:</strong> sistemas coesos que funcionam em produção.</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <p class="about-highlight">Foco em valor real. Construção de sistemas que reduzem falhas, aceleram processos e dão controle total para equipes e gestores.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projectsTitle">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Projetos</p>
+          <h2 id="projectsTitle">Projetos em destaque no GitHub</h2>
+          <p class="section-intro">Uma seleção de aplicações autorais, com foco em regras de negócio, dados e experiências digitais completas.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-project="gestor-agro" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto Gestor Agro" tabindex="0">
+            <div class="card-top">
+              <span class="project-tag green">Gestor Agro</span>
+            </div>
+            <h3>Gestão completa da propriedade rural</h3>
+            <p>Centraliza pecuária, agricultura, estoque e financeiro em um único painel estratégico para tomada de decisão rápida.</p>
+            <div class="project-meta">
+              <span>Permissões por usuário</span>
+              <span>Alertas de estoque</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="todo-system" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto TOmaz DOing" tabindex="0">
+            <div class="card-top">
+              <span class="project-tag yellow">TOmaz DOing</span>
+            </div>
+            <h3>Sistema de produtividade gamificado</h3>
+            <p>Organiza tarefas com um sistema de progresso que transforma foco em resultados mensuráveis.</p>
+            <div class="project-meta">
+              <span>Sistema de progresso</span>
+              <span>Organização de tarefas</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="tomaz-chips" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto TomazChips" tabindex="0">
+            <div class="card-top">
+              <span class="project-tag red">TomazChips</span>
+            </div>
+            <h3>Controle digital de fichas de poker</h3>
+            <p>Aplicativo mobile-first para gerenciar partidas presenciais, apostas, potes e saldos com consistência contábil.</p>
+            <div class="project-meta">
+              <span>Node.js</span>
+              <span>MySQL</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="golaco" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto GOLAÇO!score" tabindex="0">
+            <div class="card-top"><span class="project-tag purple">GOLAÇO!score</span></div>
+            <h3>Gestão e ranking para partidas</h3>
+            <p>Sistema instalável para futebol, futsal e society, com times automáticos, placar, estatísticas, temporadas e MVP.</p>
+            <div class="project-meta"><span>PWA</span><span>Express</span></div>
+          </article>
+
+          <article class="project-card" data-project="brickscore" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto BrickScore" tabindex="0">
+            <div class="card-top"><span class="project-tag orange">BrickScore</span></div>
+            <h3>Plataforma fullstack de pontuação</h3>
+            <p>Aplicação web com API Express e persistência em MySQL para registrar e acompanhar pontuações.</p>
+            <div class="project-meta"><span>JavaScript</span><span>MySQL</span></div>
+          </article>
+        </div>
+        <div class="projects-footer">
+          <a class="btn ghost-btn" href="https://github.com/tomazelli-jv?tab=repositories" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> Ver todos os repositórios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container contact-card">
+        <p class="section-label">Contato</p>
+        <h2 id="contactTitle">Vamos construir algo relevante?</h2>
+        <p>Estou disponível para projetos que exigem sistemas confiáveis, integração de dados e experiências digitais de alto desempenho.</p>
+        <div class="contact-actions">
+          <a class="btn secondary-btn" href="mailto:contato@tomaz.dev">Enviar mensagem</a>
+          <a class="btn ghost-btn" href="https://wa.me/5511999999999" target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="social-floating" aria-label="Redes sociais">
+    <a href="https://www.linkedin.com/in/tomazelli?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://github.com/tomazelli-jv" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://wa.me/5563992330987" target="_blank" rel="noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.instagram.com/tomazelli.dev/" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Tomaz.dev</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+    <div class="modal-window">
+      <button class="modal-close" id="modalClose" aria-label="Fechar modal">×</button>
+      <span class="modal-tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p>
+      <div class="modal-details">
+        <div>
+          <h4>Tecnologias</h4>
+          <p id="modalTech"></p>
+        </div>
+        <div>
+          <h4>Problemas resolvidos</h4>
+          <ul id="modalProblems"></ul>
+        </div>
+      </div>
+      <a class="btn primary-btn modal-repository" id="modalRepository" href="#" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> Ver código no GitHub</a>
+    </div>
+  </div>
+</body>
+</html>
