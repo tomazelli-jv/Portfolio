@@ -16,7 +16,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offse
 .skip:focus-visible{top:18px}
 .wrap{width:min(var(--width),86%);margin-inline:auto}
 .icon{height:1.4em;width:1.4em;display:inline-block;vertical-align:middle;flex-shrink:0}
-.accent,.brand .icon,.role,.text-link{color:var(--link)}
+.accent,.brand .icon,.role{color:var(--link)}
 header{position:sticky;top:0;z-index:10;background:rgba(12,12,14,.95);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10}
 .top,.top-actions,.hero-actions,.section-top,.socials,footer,.contact,.touch,.case-actions{display:flex;align-items:center}
 .top,.section-top,footer,.contact{justify-content:space-between}
@@ -41,7 +41,7 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:4px;left:50%;back
 .languages button{min-width:35px;min-height:36px;font:700 .83rem DM,sans-serif;color:var(--text);border-radius:8px}
 .languages button:hover{color:var(--light)}
 .languages button[aria-pressed=true]{color:var(--link);background:#91aa681a}
-@media(min-width:901px) and (max-width:1150px){.top nav{position:static;transform:none;gap:20px}}
+@media(min-width:901px) and (max-width:1300px){.top nav{position:static;transform:none;gap:20px}}
 @media(max-width:490px){header .top .btn.outline{font-size:0;gap:0;width:36px;padding:0}header .top .top-actions{gap:6px}}
 @media(max-width:350px){header .top .btn.outline{display:none}}
 .hero{position:relative;isolation:isolate;background:var(--bg);display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(58px,5.35vw,83px) 0 clamp(72px,6.3vw,92px)}
@@ -65,7 +65,7 @@ h1{font-size:clamp(4.25rem,7.55vw,6.65rem);line-height:.965;letter-spacing:-.065
 .socials{gap:21px}
 .hero-actions .socials:before{content:"";width:1px;height:27px;margin-right:7px;background:#39393e}
 .socials a{color:#d2d1d6;display:flex;align-items:center;min-height:44px;justify-content:center;gap:8px}
-.socials a:hover,.text-link:hover,.more:hover{color:var(--link)}
+.socials a:hover,.more:hover{color:var(--link)}
 .socials a .icon{height:24px;width:24px}
 .socials a:not(:first-child) .icon{height:22px;width:22px}
 .hero .socials a span{display:none}
@@ -95,15 +95,24 @@ h1{font-size:clamp(4.25rem,7.55vw,6.65rem);line-height:.965;letter-spacing:-.065
   to{translate:0 -3px;opacity:.95}
 }
 .ruled{border-top:1px solid var(--border)}
+main{counter-reset:section}
+main section.ruled{counter-increment:section}
+main section.ruled h2::before{content:counter(section,decimal-leading-zero);font:400 .6em/1 Mono,monospace;color:var(--link);opacity:.42;letter-spacing:-.04em;margin-right:.55em;vertical-align:.12em}
+@media(min-width:736px){
+  .about p:first-child{margin-top:0}
+  .stack .tech div:first-child{padding-top:0}
+  .stack .tech div:last-child{padding-bottom:0}
+}
 #projetos{padding:3.05rem 0 5.25rem}
 .section-top{gap:14px;margin-bottom:1.9rem}
 h2{font:700 clamp(2rem,3.15vw,2.75rem)/1.12 DM,sans-serif;letter-spacing:-.061em}
-.more,.text-link{display:inline-flex;align-items:center;gap:9px;min-height:42px}
+.more{display:inline-flex;align-items:center;gap:9px;min-height:42px}
 .more{padding:0 15px;border:1px solid #38383e;border-radius:9px;font-size:.938rem;letter-spacing:-.02em;color:#ecebf1;white-space:nowrap}
-.more .icon,.text-link .icon{width:19px;height:19px}
+.more .icon{width:19px;height:19px}
 .more[aria-expanded=true] .icon{transform:rotate(45deg)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
 .grid+.grid{margin-top:3rem}
+.slide-controls,.slide-status{display:none}
 .card{position:relative}
 h3{margin:1.25rem 0 .47rem;line-height:1.2}
 h3 button{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:700;font-size:1.55rem;letter-spacing:-.045em}
@@ -114,12 +123,10 @@ h3 button:after{content:"";position:absolute;inset:0;border-radius:16px}
 .card p{max-width:95%;font-size:1.04rem}
 .card:hover .opener,.card:focus-within .opener{background:var(--link);color:var(--bg)}
 .card:hover .scene,.card:focus-within .scene{transform:scale(1.04)}
-.about,.contact{padding-block:5.5rem}
-.about{display:grid;grid-template-columns:1.15fr 1fr;gap:10%;align-items:center}
+.about,.stack,.contact{padding-block:5.5rem}
+.about,.stack{display:grid;grid-template-columns:32% 1fr;gap:6%;align-items:start}
 .about p,.contact p{font-size:1.125rem;margin-top:1.25rem}
 .contact p{max-width:29em}
-.text-link{margin-top:1rem;font-weight:700}
-.text-link:hover{text-decoration:underline;text-underline-offset:5px}
 .tech div{display:grid;grid-template-columns:32% auto;padding:1.3rem 0;align-items:baseline;gap:10px}
 .tech div+div{border-top:1px solid var(--border)}
 .tech dt{font:400 .9375rem/1.5 Mono,monospace;color:var(--link)}
@@ -154,7 +161,7 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(7px)}
 nav{gap:25px}.hero-actions{gap:22px}.hero .socials{gap:18px}
 .role{font-size:.82rem}.hero{grid-template-columns:54% 46%}
 h1{font-size:7.7vw}
-.about{gap:6%}.tech div{grid-template-columns:30% auto}
+.tech div{grid-template-columns:30% auto}
 .contact{gap:24px}.contact p{max-width:25em}
 }
 @media(max-width:900px){
@@ -168,8 +175,8 @@ nav a[aria-current]{background:#252428;color:var(--link)}nav a[aria-current]:aft
 .top-actions{gap:17px}.role{font-size:.78rem;gap:10px}.role:before{width:23px}
 .hero-actions{gap:14px}.hero-actions .btn{padding-inline:18px}.hero .socials{gap:14px}.hero-actions .socials:before{margin-right:0}
 .intro{font-size:1.05rem}.grid{gap:18px}.card p{font-size:1rem}h3 button{font-size:1.3rem}
-.about,.contact{padding-block:4rem}
-.about{grid-template-columns:1fr 1fr}.tech div{display:block}.tech dt{margin-bottom:6px}
+.about,.stack,.contact{padding-block:4rem}
+.tech div{display:block}.tech dt{margin-bottom:6px}
 .contact{display:block}.touch{align-items:flex-start;margin-top:1.6rem}
 }
 @media(max-width:735px){
@@ -192,10 +199,26 @@ h1{font-size:clamp(3.1rem,15.3vw,5.35rem);letter-spacing:-.061em;line-height:.99
 .section-top{margin-bottom:1.45rem}
 h2{font-size:2.125rem}.section-top h2{font-size:clamp(1.65rem,6.2vw,2.125rem);max-width:7.7em;line-height:1.07}
 .more{font-size:.89rem;padding:0 11px;gap:6px}
-.grid{grid-template-columns:1fr;gap:2.15rem}.grid+.grid{margin-top:2.15rem}
+.more{display:none}
+.section-top #work{max-width:none}
+.slide-controls,.slide-status{display:flex;align-items:center;gap:10px}
+.slide-controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--link);background:#91aa6814;color:var(--link)}
+.slide-controls button:disabled{color:#77777e;border-color:var(--border);background:transparent;cursor:default}
+.slide-controls button:active:not(:disabled){background:var(--link);color:var(--bg)}
+.slide-controls svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#project-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px;margin:-4px;scroll-padding-inline:4px}
+#project-track::-webkit-scrollbar{display:none}
+#project-track .grid{display:contents}
+#project-track .card{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+#project-track .card:focus-within{outline:2px solid var(--link);outline-offset:2px;border-radius:16px}
+#project-track h3 button:focus-visible{outline:none}
+.slide-status{gap:18px;margin-top:18px;color:var(--link);font: .875rem Mono,monospace}
+.slide-progress{flex:1;height:3px;background:var(--border);border-radius:3px}
+.slide-progress:before{content:"";display:block;height:100%;width:calc(100% / var(--total));background:var(--link);border-radius:inherit;transform:translateX(calc(var(--slide) * 100%));transition:transform .25s ease}
+@media(prefers-reduced-motion:no-preference){#project-track{scroll-behavior:smooth}}
 .card p{font-size:1.04rem;max-width:100%}
 h3{margin:1rem 0 .35rem}h3 button{font-size:1.45rem}
-.about,.contact{display:block;padding-block:3.25rem}
+.about,.stack,.contact{display:block;padding-block:3.25rem}
 .about p,.contact p{font-size:1.05rem}
 .tech{margin-top:1.4rem}
 .grid+.grid{scroll-margin-top:18px}

@@ -47,19 +47,6 @@ const projects = {
       "SQLite"
     ]
   },
-  "agro": {
-    "title": "Gestor Agro",
-    "type": "Sistema de gestão",
-    "body": "Reuni pecuária, plantio, estoque e fluxo de caixa em um painel para acompanhar a rotina de uma propriedade rural.",
-    "extra": "O produtor pode localizar as áreas de plantio no mapa, acompanhar os insumos e identificar quando é hora de repor o estoque. Cada usuário acessa as funções permitidas pelo seu perfil.",
-    "tech": [
-      "JavaScript",
-      "Node.js",
-      "PostgreSQL",
-      "Electron"
-    ],
-    "repository": "GestorAgro"
-  },
   "doing": {
     "title": "TOmaz DOing",
     "type": "Aplicativo web",
@@ -113,7 +100,10 @@ function currentSection(){
   sections.forEach((section,i) => {
     if (section.getBoundingClientRect().top <= threshold) index=i
   })
-  if(bottom && !(location.hash==='#sobre' && sections[2].getBoundingClientRect().top >= 70)) index=sections.length-1
+  if(bottom){
+    const target=links.findIndex(link=>link.hash===location.hash)
+    index=target>=0 && sections[target].getBoundingClientRect().top>=70 ? target : sections.length-1
+  }
   links.forEach((a,i) => {
     if (i === index) a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -124,7 +114,48 @@ window.addEventListener('resize',currentSection)
 window.addEventListener('hashchange',currentSection)
 currentSection()
 
+const mobileProjects=window.matchMedia('(max-width:735px)')
+const track=get('project-track')
+const cards=[...track.querySelectorAll('.card')]
+const statusBar=document.querySelector('.slide-status')
+const previous=get('previous')
+const next=get('next')
+let activeSlide=-1
+statusBar.style.setProperty('--total',cards.length)
+
+function slideOffset(index){
+  return cards[index].offsetLeft-cards[0].offsetLeft
+}
+function syncSlide(){
+  if(!mobileProjects.matches) return
+  const index=Math.round(track.scrollLeft/slideOffset(1))
+  if(index===activeSlide || !cards[index]) return
+  activeSlide=index
+  previous.disabled=index===0
+  next.disabled=index===cards.length-1
+  statusBar.style.setProperty('--slide',index)
+  get('slide-count').textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')
+}
+function moveSlide(step){
+  const index=activeSlide+step
+  if(cards[index]) track.scrollTo({left:slideOffset(index)})
+}
+previous.addEventListener('click',()=>moveSlide(-1))
+next.addEventListener('click',()=>moveSlide(1))
+track.addEventListener('scroll',syncSlide,{passive:true})
+function updateProjectLayout(){
+  more.hidden=!mobileProjects.matches && expand.getAttribute('aria-expanded')!=='true'
+  updateProjectHeading()
+  syncSlide()
+}
+mobileProjects.addEventListener('change',updateProjectLayout)
+updateProjectLayout()
+
 function updateProjectHeading(){
+  if(mobileProjects.matches){
+    get('work').firstChild.nodeValue=english?'Projects':'Projetos'
+    return
+  }
   expand.querySelector('span').textContent=english ? (more.hidden?'View all':'Show less') : (more.hidden?'Ver todos':'Ver menos')
   get('work').firstChild.nodeValue=english ? (more.hidden?'Featured projects':'All projects') : (more.hidden?'Projetos em destaque':'Todos os projetos')
 }
@@ -193,12 +224,6 @@ const englishProjects = {
     body:'I’m building QA Studio to organize manual and automated tests for each project. It brings test cases together, runs test suites and stores results locally.',
     extra:'In one web test, Playwright opens a page in Chromium, checks its title and looks for a specific element. The app logs the duration and result of each run.'
   },
-  agro: {
-    type:'Farm management system',
-    summary:'Track farm inventory, production and finances.',
-    body:'I brought livestock, crops, inventory and cash flow together in a dashboard for day-to-day farm management.',
-    extra:'Farmers can locate fields on a map, track supplies and see when to restock. Each user has access to the features assigned to their role.'
-  },
   doing: {
     type:'Web app',
     summary:'Prioritize tasks and track progress.',
@@ -227,6 +252,8 @@ translate('meta[property="og:description"]','Websites, software and automated te
 translate('meta[property="og:locale"]','en_US','content')
 translate('.skip','Skip to content')
 translate('.languages','Language','aria-label')
+translate('#previous','Previous project','aria-label')
+translate('#next','Next project','aria-label')
 translate('.brand','Tomaz.dev, home','aria-label')
 translate('#nav','Main navigation','aria-label')
 translate('#nav [href="#inicio"]','Home')
@@ -240,9 +267,8 @@ translate('.profile-details span:last-child','Work arrangements: Remote and on-s
 translate('.hero-actions .primary','View projects')
 translate('.hero-actions .outline','View résumé')
 translate('.hero-actions .outline','Open résumé in Portuguese (PDF, new tab)','aria-label')
-translate('.about p:first-of-type','I’m João Victor Tomazelli, a full stack developer and QA analyst based in Araguaína, Brazil. I build business software and run manual and automated tests.')
-translate('.about p:last-of-type','I like to start by following a task from start to finish. For a quote, who approves it? What changes if the customer asks for a discount? How does the team check the amount before billing? Those questions guide what I build and test.')
-translate('.about .text-link','Explore QA Studio')
+translate('.about p:first-of-type','I’m João Victor de Lima Tomazelli, a 22-year-old full stack developer, data analyst and QA analyst. I currently live in Araguaína, Tocantins, Brazil. I work with ERP systems and use AI and software tools to support manual and automated testing.')
+translate('.about p:last-of-type','My background in programming logic helps me understand how systems are structured and how data flows between their components. I also write and refine prompts and use AI to automate tasks.')
 translate('.tech div:nth-child(3) dt','Databases')
 translate('.tech div:nth-child(4) dt','Tools')
 translate('.tech div:nth-child(5) dt','Testing')

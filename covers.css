@@ -12,8 +12,6 @@
 .brick .movie{width:44%;top:10%;border-radius:6.2cqw;transform:rotate(10deg) translateX(-4%);background:#09090b;box-shadow:0 0 0 .4cqw #a49d91,0 0 0 .73cqw #201f1e,-.6cqw .75cqw 0 .78cqw #33302c,-2cqw 3cqw 4.5cqw #210900a1}
 .qa .scene{background:linear-gradient(55deg,#6045a0 10%,#e4baff 100%)}
 .qa .movie,.doing .movie{width:83%;border-radius:1.5cqw;box-shadow:0 2cqw 6cqw #27124955;transform:rotate(-3deg)}
-.agro .scene{background:linear-gradient(110deg,#01171075,#15221a12),repeating-radial-gradient(ellipse at 110% -70%,#4a803c 0 2cqw,#609433 2cqw 4cqw,#274b28 5cqw 7cqw,#163b2a 8cqw 10cqw)}
-.agro .movie{width:90%;filter:drop-shadow(0 2px 8px #001c10)}
 .doing .scene{background:linear-gradient(135deg,#ffc369,#ef8f66)}
 .doing .movie{transform:rotate(4deg)}
 #case-cover .cover{aspect-ratio:2.1;border-radius:0}

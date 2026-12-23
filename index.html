@@ -32,7 +32,7 @@
 <header><div class="wrap top">
   <a class="brand" href="#inicio" aria-label="Tomaz.dev, início"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg><span>Tomaz<span class="accent">.dev</span></span></a>
   <nav id="nav" aria-label="Navegação principal">
-    <a href="#inicio" aria-current="location">Início</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a>
+    <a href="#inicio" aria-current="location">Início</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#stack">Stack</a><a href="#contato">Contato</a>
   </nav>
   <div class="top-actions">
     <div class="languages" role="group" aria-label="Idioma">
@@ -70,7 +70,12 @@
   <section class="wrap ruled" id="projetos" aria-labelledby="work">
     <div class="section-top"><h2 id="work">Projetos em destaque<span class="accent">.</span></h2>
       <button class="more" aria-expanded="false" aria-controls="other-projects" id="toggle"><span>Ver todos</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+      <div class="slide-controls">
+        <button type="button" id="previous" aria-label="Projeto anterior" aria-controls="project-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" id="next" aria-label="Próximo projeto" aria-controls="project-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
     </div>
+<div id="project-track">
 <div class="grid">
 <article class="card">
   <div aria-hidden="true" class="cover os"><div class="scene"><svg class="movie" viewBox="0 0 600 408" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect width="600" height="420" rx="14" fill="#f5f7fc"/><path fill="#19204a" d="M0 0H145V420H0z"/><path fill="#9399ff" d="M20 23h29l-9 9H20zm0 12h16l-9 9h-7z"/><text x="55" y="41" font-weight="bold" font-size="21" fill="white">Gestor</text><rect x="10" width="125" height="34" y="80" rx="7" fill="#5559e2"/><g transform="translate(20 101)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="white">Visão geral</text></g><g transform="translate(20 142)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Comercial</text></g><g transform="translate(20 183)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Clientes</text></g><g transform="translate(20 224)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Propostas</text></g><g transform="translate(20 265)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Serviços</text></g><g transform="translate(20 306)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Financeiro</text></g><g fill="#151d43"><text x="169" y="37" font-size="20" font-weight="bold">Visão geral</text><text x="169" y="60" font-size="12" fill="#697190">Ordens de serviço</text><rect x="454" y="23" width="117" height="32" rx="8" fill="#595cee"/><text x="470" y="44" font-size="13" fill="white">+ Nova ordem</text><g transform="translate(169 87)"><rect width="130" height="77" fill="white" stroke="#e4e6ef" rx="8"/><text x="13" y="23" font-size="12" fill="#63708c">Em aberto</text><text x="13" y="58" font-size="28" font-weight="bold">18</text><circle cx="105" cy="49" r="12" fill="#fff0e2"/><path d="M100 49l4 4 6-7" stroke="#d78f32" stroke-width="2.3" fill="none"/></g><g transform="translate(310 87)"><rect width="130" height="77" fill="white" stroke="#e4e6ef" rx="8"/><text x="13" y="23" font-size="12" fill="#63708c">Em execução</text><text x="13" y="58" font-size="28" font-weight="bold">12</text><circle cx="105" cy="49" r="12" fill="#e3e7ff"/><path d="M100 49l4 4 6-7" stroke="#6672ff" stroke-width="2.3" fill="none"/></g><g transform="translate(451 87)"><rect width="130" height="77" fill="white" stroke="#e4e6ef" rx="8"/><text x="13" y="23" font-size="12" fill="#63708c">Concluídas</text><text x="13" y="58" font-size="28" font-weight="bold">36</text><circle cx="105" cy="49" r="12" fill="#dcfaef"/><path d="M100 49l4 4 6-7" stroke="#22aa82" stroke-width="2.3" fill="none"/></g><rect x="169" y="180" width="412" height="203" rx="8" fill="white" stroke="#e4e6ef"/><text x="186" y="206" font-size="15" font-weight="bold">Desempenho comercial</text><text x="477" y="206" font-size="11" fill="#777f92">Últimos 7 dias</text>
@@ -97,28 +102,30 @@
   <p>Casos de teste, execuções e histórico de resultados no Windows.</p>
 </article>
 <article class="card">
-  <div aria-hidden="true" class="cover agro"><div class="scene"><svg class="movie" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><g transform="translate(0 16)"><path d="M294 153c-38 0-59-28-59-65 47 3 64 22 59 65zm9-8c-6-51 18-76 66-82-3 52-27 75-66 82z"/><text x="300" y="240" font-size="74" font-weight="bold" text-anchor="middle" letter-spacing="-4">Gestor Agro</text></g></svg></div></div>
-  <h3><button data-project="agro" aria-label="Ver detalhes de Gestor Agro">Gestor Agro<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
-  <p>Controle de estoque, produção e finanças da propriedade rural.</p>
-</article>
-<article class="card">
   <div aria-hidden="true" class="cover doing"><div class="scene"><svg class="movie" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect width="600" height="400" fill="#f7f6f3" rx="10"/><text x="24" y="50" font-weight="bold" fill="#202128" font-size="24">TOmaz DOing</text><rect x="475" y="20" width="100" height="36" fill="#292828" rx="8"/><text x="490" y="44" font-size="14">+ Tarefa</text><g transform="translate(18 93)"><rect width="178" height="272" fill="#eae7ff" rx="8"/><text x="16" y="35" font-size="18" font-weight="bold" fill="#313136">A fazer</text><g transform="translate(9 55)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#b29bfe"/><text x="12" y="53" font-size="16" fill="#1c1e26">Revisar textos</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g><g transform="translate(9 162)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#b29bfe"/><text x="12" y="53" font-size="16" fill="#1c1e26">Criar o menu</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g></g><g transform="translate(208 93)"><rect width="178" height="272" fill="#ffebc5" rx="8"/><text x="16" y="35" font-size="18" font-weight="bold" fill="#313136">Fazendo</text><g transform="translate(9 55)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#ffb23e"/><text x="12" y="53" font-size="16" fill="#1c1e26">Definir cores</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g><g transform="translate(9 162)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#ffb23e"/><text x="12" y="53" font-size="16" fill="#1c1e26">Testar botões</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g></g><g transform="translate(398 93)"><rect width="178" height="272" fill="#ceefea" rx="8"/><text x="16" y="35" font-size="18" font-weight="bold" fill="#313136">Concluído</text><g transform="translate(9 55)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#4ac3ab"/><text x="12" y="53" font-size="16" fill="#1c1e26">Nova marca</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g><g transform="translate(9 162)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#4ac3ab"/><text x="12" y="53" font-size="16" fill="#1c1e26">Ajustar fontes</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g></g></svg></div></div>
   <h3><button data-project="doing" aria-label="Ver detalhes de TOmaz DOing">TOmaz DOing<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
   <p>Organização de tarefas por prioridade e acompanhamento do progresso.</p>
 </article>
 </div>
+</div>
+<div class="slide-status">
+  <span class="slide-progress" aria-hidden="true"></span>
+  <output id="slide-count" aria-live="polite" aria-atomic="true"></output>
+</div>
 
   </section>
   <section class="wrap ruled about" id="sobre" aria-labelledby="me">
-    <div>
     <h2 id="me">Sobre mim<span class="accent">.</span></h2>
-    <p>Sou João Victor Tomazelli, desenvolvedor full stack e analista de QA em Araguaína, Tocantins. Trabalho com sistemas de gestão e faço testes manuais e automatizados.</p>
-    <p>Gosto de começar acompanhando uma tarefa de ponta a ponta. Num orçamento, por exemplo, quero entender quem aprova, o que muda se o cliente pedir um desconto e como a equipe confere o valor na hora de cobrar. Essas perguntas orientam o que construo e o que testo.</p>
-    <button class="text-link" data-project="qa">Conheça o QA Studio <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    <div>
+    <p>Sou João Victor de Lima Tomazelli, tenho 22 anos e sou desenvolvedor full stack, analista de dados e analista de QA. Moro atualmente em Araguaína, Tocantins. Trabalho com sistemas ERP e faço testes manuais e automatizados com o apoio de IA e ferramentas de software.</p>
+    <p>Minha base em lógica de programação me ajuda a entender como os sistemas são estruturados e como os dados fluem entre suas partes. Também crio e ajusto prompts e uso inteligência artificial para automatizar tarefas.</p>
     </div>
+  </section>
+  <section class="wrap ruled stack" id="stack" aria-labelledby="stack-title">
+    <h2 id="stack-title">Stack<span class="accent">.</span></h2>
     <dl class="tech">
       <div><dt>Front-end</dt><dd>React, TypeScript, JavaScript</dd></div>
-      <div><dt>Back-end</dt><dd>C#, ASP.NET Core, Node.js</dd></div>
+      <div><dt>Back-end</dt><dd>C#, ASP.NET Core, Node.js, TypeScript</dd></div>
       <div><dt>Dados</dt><dd>PostgreSQL, MySQL, SQLite</dd></div>
       <div><dt>Ferramentas</dt><dd>Docker, Git, GitHub, VS Code</dd></div>
       <div><dt>Qualidade</dt><dd>Playwright e testes manuais</dd></div>
