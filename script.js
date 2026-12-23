@@ -13,17 +13,13 @@ const projects = {
       "PostgreSQL"
     ]
   },
-  "mirante": {
-    "title": "Mirante",
-    "type": "Site para restaurante",
-    "body": "Desenvolvi um site para a Mirante Espetaria e Pizzaria que reúne fotos do ambiente, opções de gastronomia e uma galeria de drinks.",
-    "extra": "Quem chega pelo Instagram pode conferir os ingredientes do Rithely Sunset, conhecer a casa e abrir a rota no mapa sem precisar procurar o endereço em outra página.",
-    "tech": [
-      "React",
-      "TypeScript",
-      "Vite",
-      "GSAP"
-    ]
+  "chips": {
+    "title": "TomazChips",
+    "type": "Aplicativo web para poker presencial",
+    "body": "Criei o TomazChips para jogar poker presencialmente sem precisar de fichas físicas. Pelo celular, o organizador cadastra os jogadores, distribui as fichas e registra as apostas de cada rodada.",
+    "extra": "Durante a partida, a mesa digital mostra os saldos e os potes. No fim, o grupo pode consultar o histórico das mãos e o ranking final.",
+    "tech": ["JavaScript", "Node.js", "Express", "MySQL"],
+    "repository": "TomazChips-v2"
   },
   "brick": {
     "title": "BRICK!score",
@@ -87,11 +83,12 @@ const expand = get('toggle')
 const detail = get('detail')
 const more = get('other-projects')
 const repo = get('repo')
+let english = false
 
 function setMenu(open) {
   nav.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
-  menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu')
+  menu.setAttribute('aria-label', english ? (open ? 'Close menu' : 'Open menu') : (open ? 'Fechar menu' : 'Abrir menu'))
 }
 menu.addEventListener('click', () => {
   setMenu(!nav.classList.contains('open'))
@@ -127,11 +124,14 @@ window.addEventListener('resize',currentSection)
 window.addEventListener('hashchange',currentSection)
 currentSection()
 
+function updateProjectHeading(){
+  expand.querySelector('span').textContent=english ? (more.hidden?'View all':'Show less') : (more.hidden?'Ver todos':'Ver menos')
+  get('work').firstChild.nodeValue=english ? (more.hidden?'Featured projects':'All projects') : (more.hidden?'Projetos em destaque':'Todos os projetos')
+}
 expand.addEventListener('click',() => {
   more.hidden=!more.hidden
   expand.setAttribute('aria-expanded',String(!more.hidden))
-  expand.querySelector('span').textContent=more.hidden?'Ver todos':'Ver menos'
-  get('work').firstChild.nodeValue=more.hidden?'Projetos em destaque':'Todos os projetos'
+  updateProjectHeading()
   if(!more.hidden && window.innerWidth > 735) {
     more.scrollIntoView({block:'nearest'})
     more.querySelector('button').focus({preventScroll:true})
@@ -140,7 +140,7 @@ expand.addEventListener('click',() => {
 })
 
 function openCase(id){
-  const item=projects[id]
+  const item=english ? {...projects[id],...englishProjects[id]} : projects[id]
   const preview=document.querySelector('.card .cover.'+id).cloneNode(true)
   get('case-cover').replaceChildren(preview)
   get('case-type').textContent=item.type
@@ -156,7 +156,7 @@ function openCase(id){
   if(item.repository) repo.href='https://github.com/tomazelli-jv/'+item.repository
   else repo.removeAttribute('href')
   const contact=detail.querySelector('.primary')
-  const msg='Oi, João! Vi o projeto '+item.title+' no seu portfólio e queria saber mais.'
+  const msg=english ? `Hi João! I saw ${item.title} on your portfolio and would love to learn more.` : 'Oi, João! Vi o projeto '+item.title+' no seu portfólio e queria saber mais.'
   contact.href='https://wa.me/5563992330987?text='+encodeURIComponent(msg)
   detail.showModal()
   detail.scrollTop=0
@@ -167,3 +167,130 @@ document.querySelectorAll('[data-project]').forEach(btn => {
 detail.querySelector('.close').addEventListener('click',()=>detail.close())
 detail.addEventListener('click', e=>{if(e.target===detail) detail.close()})
 
+
+const englishProjects = {
+  os: {
+    type:'Business management system',
+    summary:'Quotes, work orders and billing in one place.',
+    body:'I built a system to track service requests from the first customer inquiry to payment. The team can track sales opportunities by stage, generate PDF quotes and review each customer’s history.',
+    extra:'For partial payments, the system records the amount paid and keeps the remaining balance open. Each work order has a single invoice to prevent duplicate charges.'
+  },
+  chips: {
+    type:'Web app for in-person poker games',
+    summary:'Track poker chips, bets and rounds from your phone.',
+    body:'I built TomazChips so friends can play poker in person without physical chips. The host can add players, distribute chips and record bets from a phone.',
+    extra:'The digital table displays player balances and pots during the game. Afterward, players can review past hands and the final standings.'
+  },
+  brick: {
+    type:'Web app',
+    summary:'Basketball scores and standings updated after every game.',
+    body:'I built BRICK!score for people who organize basketball games and want to track player performance throughout the season.',
+    extra:'Once a score is recorded, players can check recent games, compare rankings and review individual results on their phones.'
+  },
+  qa: {
+    type:'Desktop app',
+    summary:'Manage test cases, run tests and review results on Windows.',
+    body:'I’m building QA Studio to organize manual and automated tests for each project. It brings test cases together, runs test suites and stores results locally.',
+    extra:'In one web test, Playwright opens a page in Chromium, checks its title and looks for a specific element. The app logs the duration and result of each run.'
+  },
+  agro: {
+    type:'Farm management system',
+    summary:'Track farm inventory, production and finances.',
+    body:'I brought livestock, crops, inventory and cash flow together in a dashboard for day-to-day farm management.',
+    extra:'Farmers can locate fields on a map, track supplies and see when to restock. Each user has access to the features assigned to their role.'
+  },
+  doing: {
+    type:'Web app',
+    summary:'Prioritize tasks and track progress.',
+    body:'I built a task board where people drag tasks between stages and can see priorities as they plan their day.',
+    extra:'Completing a task also updates individual progress. The dashboard shows both team results and each person’s progress.'
+  }
+}
+
+// Keep the Portuguese copy in the HTML and preserve nested icons and links.
+const translations = []
+function translate(selector, en, attribute){
+  document.querySelectorAll(selector).forEach(element=>{
+    if(attribute){
+      const pt=element.getAttribute(attribute)
+      translations.push(()=>element.setAttribute(attribute,english?en:pt))
+    }else{
+      const node=[...element.childNodes].find(n=>n.nodeType===Node.TEXT_NODE && n.data.trim())
+      const pt=node.data
+      translations.push(()=>{node.data=english?pt.replace(pt.trim(),en):pt})
+    }
+  })
+}
+translate('title','João Victor Tomazelli | Full Stack Developer & QA Analyst')
+translate('meta[name="description"]','Explore projects by João Victor Tomazelli, a full stack developer and QA analyst in Araguaína, Brazil. Websites, business software and test automation.','content')
+translate('meta[property="og:description"]','Websites, software and automated testing. Explore my projects and get in touch.','content')
+translate('meta[property="og:locale"]','en_US','content')
+translate('.skip','Skip to content')
+translate('.languages','Language','aria-label')
+translate('.brand','Tomaz.dev, home','aria-label')
+translate('#nav','Main navigation','aria-label')
+translate('#nav [href="#inicio"]','Home')
+translate('#nav [href="#projetos"]','Projects')
+translate('#nav [href="#sobre"],#me','About me')
+translate('#nav [href="#contato"]','Contact')
+translate('.hero .role','Full stack developer & QA analyst')
+translate('.intro','I build custom websites and software and automate tests to catch bugs before release.')
+translate('.profile-details span:first-child','2 years of experience')
+translate('.profile-details span:last-child','Work arrangements: Remote and on-site')
+translate('.hero-actions .primary','View projects')
+translate('.hero-actions .outline','View résumé')
+translate('.hero-actions .outline','Open résumé in Portuguese (PDF, new tab)','aria-label')
+translate('.about p:first-of-type','I’m João Victor Tomazelli, a full stack developer and QA analyst based in Araguaína, Brazil. I build business software and run manual and automated tests.')
+translate('.about p:last-of-type','I like to start by following a task from start to finish. For a quote, who approves it? What changes if the customer asks for a discount? How does the team check the amount before billing? Those questions guide what I build and test.')
+translate('.about .text-link','Explore QA Studio')
+translate('.tech div:nth-child(3) dt','Databases')
+translate('.tech div:nth-child(4) dt','Tools')
+translate('.tech div:nth-child(5) dt','Testing')
+translate('.tech div:nth-child(5) dd','Playwright and manual testing')
+translate('#talk','Shall we talk')
+translate('.contact p','Have a project in mind or an opening on your team? Tell me what you’re looking for.')
+translate('.touch .primary','Chat on WhatsApp')
+translate('#detail .close','Close project','aria-label')
+translate('#case-tech','Technologies','aria-label')
+translate('.case-actions .primary','Discuss this project')
+translate('#repo','View code')
+for(const [id,item] of Object.entries(englishProjects)){
+  translate('.card .'+id+' ~ p',item.summary)
+  translate('.card [data-project="'+id+'"]','View details for '+projects[id].title,'aria-label')
+}
+const previewLabels={
+  'Visão geral':'Overview','Comercial':'Sales','Clientes':'Clients','Propostas':'Quotes',
+  'Serviços':'Services','Financeiro':'Finance','Ordens de serviço':'Work orders',
+  '+ Nova ordem':'+ New order','Em aberto':'Open','Em execução':'In progress',
+  'Concluídas':'Completed','Desempenho comercial':'Sales performance',
+  'Últimos 7 dias':'Last 7 days','Seg Ter Qua Qui Sex Sáb Dom':'Mon Tue Wed Thu Fri Sat Sun',
+  'TEMPORADA 2026':'2026 SEASON','Resumo de hoje':'Today’s recap',
+  '+ Registrar partida':'+ Log game','Ranking rápido':'Standings',
+  'Execução de testes':'Test run','Página inicial':'Home page','Aprovado':'Passed',
+  'Título da janela':'Window title','Menu de navegação':'Navigation menu',
+  'Botão de cadastro':'Sign-up button','+ Tarefa':'+ Task','A fazer':'To do',
+  'Revisar textos':'Review copy','Criar o menu':'Create menu','Fazendo':'In progress',
+  'Definir cores':'Pick colors','Testar botões':'Test buttons','Concluído':'Done',
+  'Nova marca':'New branding','Ajustar fontes':'Adjust fonts'
+}
+document.querySelectorAll('.cover svg text').forEach(label=>{
+  const pt=label.textContent
+  if(previewLabels[pt]) translations.push(()=>{label.textContent=english?previewLabels[pt]:pt})
+})
+const languageButtons=document.querySelectorAll('.languages button')
+function setLanguage(lang){
+  english=lang==='en'
+  document.documentElement.lang=english?'en':'pt-BR'
+  languageButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.lang===document.documentElement.lang)))
+  translations.forEach(update=>update())
+  setMenu(false)
+  updateProjectHeading()
+  currentSection()
+}
+languageButtons.forEach(button=>button.addEventListener('click',()=>{
+  setLanguage(button.lang)
+  try{localStorage.setItem('portfolio.language',button.lang)}catch{}
+}))
+let savedLanguage
+try{savedLanguage=localStorage.getItem('portfolio.language')}catch{}
+setLanguage(savedLanguage)

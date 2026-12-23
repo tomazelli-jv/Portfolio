@@ -5,9 +5,9 @@
 .os .scene{background:linear-gradient(135deg,#dadcff 0%,#adaffa 40%,#757ce8 100%)}
 .os .scene:before{content:"";position:absolute;left:46%;width:97%;height:141%;background:linear-gradient(127deg,#7e88fd 13%,#c4c5ff 61%);border-radius:50%}
 .os .movie{border-radius:2.2cqw;transform:translate(0,9%) rotate(-5deg);box-shadow:0 1.4cqw 2.5cqw #292e874d,0 2.8cqw 6cqw #24227354;outline:.37cqw solid #ffffff85}
-.mirante .scene{background:linear-gradient(0deg,#10090682,#130b04a1 60%,#1b130c50),url("assets/mirante.webp") center 64%/cover}
-.mirante-name{width:66%;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-53%);filter:drop-shadow(0 5px 8px #090400)}
-.mirante-name img{display:block;width:100%;height:auto}
+.chips .scene{background:radial-gradient(ellipse at center,#23513d,#0e2b21 65%,#081712)}
+.chips-logo{width:52%;max-width:210px;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 8px #090400)}
+.chips-logo img{display:block;width:100%;height:auto}
 .brick .scene{background:#ea6225 url("assets/quadra.webp") center/cover}
 .brick .movie{width:44%;top:10%;border-radius:6.2cqw;transform:rotate(10deg) translateX(-4%);background:#09090b;box-shadow:0 0 0 .4cqw #a49d91,0 0 0 .73cqw #201f1e,-.6cqw .75cqw 0 .78cqw #33302c,-2cqw 3cqw 4.5cqw #210900a1}
 .qa .scene{background:linear-gradient(55deg,#6045a0 10%,#e4baff 100%)}
@@ -19,5 +19,5 @@
 #case-cover .cover{aspect-ratio:2.1;border-radius:0}
 #case-cover .movie{width:64%;transform:none}
 #case-cover .brick .movie{width:30%;top:8%;transform:rotate(8deg)}
-#case-cover .mirante-name{width:47%}
-@media(max-width:735px){#case-cover .cover{aspect-ratio:1.6}#case-cover .movie{width:80%}#case-cover .brick .movie{width:40%}#case-cover .mirante-name{width:62%}}
+#case-cover .chips-logo{width:47%}
+@media(max-width:735px){#case-cover .cover{aspect-ratio:1.6}#case-cover .movie{width:80%}#case-cover .brick .movie{width:40%}#case-cover .chips-logo{width:62%}}

@@ -11,7 +11,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://raw.githubusercontent.com/tomazelli-jv/Portfolio/main/assets/terminal.webp">
 <title>João Victor Tomazelli | Desenvolvedor Full Stack e QA</title>
-<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-jtz-triangular.png">
 <link rel="preload" as="font" type="font/woff" crossorigin href="assets/fonts/DMSans_700Bold.woff">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="covers.css">
@@ -35,6 +35,10 @@
     <a href="#inicio" aria-current="location">Início</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a>
   </nav>
   <div class="top-actions">
+    <div class="languages" role="group" aria-label="Idioma">
+      <button type="button" lang="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+      <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
     <a target="_blank" rel="noopener noreferrer" class="btn outline" aria-label="WhatsApp" href="https://wa.me/5563992330987"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
     <button type="button" id="menu" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -45,15 +49,22 @@
       <p class="role">Desenvolvedor full stack &amp; QA</p>
       <h1 id="title">João Victor<br>Tomazelli<span class="accent">.</span></h1>
       <p class="intro">Crio sites e sistemas sob medida e automatizo testes para encontrar falhas antes da entrega.</p>
+      <div class="profile-details">
+        <span>2 anos de experiência</span>
+        <span>Modo de trabalho: Remoto e Presencial</span>
+      </div>
       <div class="hero-actions">
         <a class="btn primary" href="#projetos"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Ver projetos</a>
+        <a class="btn outline" href="assets/Joao_Victor_Tomazelli_Full_Stack.pdf" target="_blank" rel="noopener" aria-label="Ver currículo em PDF em nova aba">Ver currículo <span aria-hidden="true">↗</span></a>
         <div class="socials"><a href="https://github.com/tomazelli-jv" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#git"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/tomazelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#in"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/tomazelli.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg><span>Instagram</span></a></div>
       </div>
     </div>
-    <div class="art" aria-hidden="true">
+    <div class="art">
       <div class="matrix"></div><div class="glow"></div>
-      <div class="sparkles"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><svg class="icon" aria-hidden="true"><use href="#spark"/></svg></div>
-      <img src="assets/terminal.webp" alt="" width="1402" height="1122" fetchpriority="high">
+      <div class="jtz-ring" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <img src="assets/tomaz.png" alt="João Victor Tomazelli" width="594" height="770" fetchpriority="high">
     </div>
   </section>
   <section class="wrap ruled" id="projetos" aria-labelledby="work">
@@ -68,9 +79,9 @@
   <p>Orçamentos, ordens de serviço e cobranças no mesmo sistema.</p>
 </article>
 <article class="card">
-  <div aria-hidden="true" class="cover mirante"><div class="scene"><div class="mirante-name"><img src="assets/mirante-logo.webp" width="670" height="670" alt="" loading="lazy"></div></div></div>
-  <h3><button data-project="mirante" aria-label="Ver detalhes de Mirante">Mirante<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
-  <p>Uma visita à espetaria pelo celular, dos pratos à rota de chegada.</p>
+  <div aria-hidden="true" class="cover chips"><div class="scene"><div class="chips-logo"><img src="assets/tomazchips.png" width="180" height="180" alt="" loading="lazy"></div></div></div>
+  <h3><button data-project="chips" aria-label="Ver detalhes de TomazChips">TomazChips<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+  <p>Controle de fichas, apostas e rodadas de poker pelo celular.</p>
 </article>
 <article class="card">
   <div aria-hidden="true" class="cover brick"><div class="scene"><svg class="movie" viewBox="0 0 320 610" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="320" height="610" fill="#060607" rx="41"/><rect x="5" y="6" width="310" height="598" fill="#141415" rx="37"/><rect x="113" y="12" width="94" height="24" rx="12" fill="black"/><text x="32" y="31" font-size="13" font-weight="bold">9:41</text><path d="M243 28h4v-5h-4zm7 0h4v-8h-4zm7 0h4V17h-4zm10-10h19v10h-19z"/><text x="24" y="78" fill="#fbfaf6" font-size="38" font-weight="bold" letter-spacing="-1.8">BRICK<tspan fill="#ff761f">!</tspan>score</text><circle cx="276" cy="66" r="15" fill="#ff771f"/><text x="271" y="72" font-weight="bold" fill="black">T</text>
@@ -109,7 +120,7 @@
       <div><dt>Front-end</dt><dd>React, TypeScript, JavaScript</dd></div>
       <div><dt>Back-end</dt><dd>C#, ASP.NET Core, Node.js</dd></div>
       <div><dt>Dados</dt><dd>PostgreSQL, MySQL, SQLite</dd></div>
-      <div><dt>Ferramentas</dt><dd>Git, GitHub, VS Code</dd></div>
+      <div><dt>Ferramentas</dt><dd>Docker, Git, GitHub, VS Code</dd></div>
       <div><dt>Qualidade</dt><dd>Playwright e testes manuais</dd></div>
     </dl>
   </section>
