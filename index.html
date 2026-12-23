@@ -1,168 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tomaz.dev | Portfólio de João Victor Tomazelli</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="description" content="Conheça os projetos de João Victor Tomazelli, desenvolvedor full stack e analista de QA em Araguaína. Sites, sistemas de gestão e automação de testes.">
+<meta property="og:title" content="João Victor Tomazelli | Tomaz.dev">
+<meta property="og:description" content="Sites, sistemas e testes automatizados. Veja meus projetos e fale comigo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://raw.githubusercontent.com/tomazelli-jv/Portfolio/main/assets/terminal.webp">
+<title>João Victor Tomazelli | Desenvolvedor Full Stack e QA</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff" crossorigin href="assets/fonts/DMSans_700Bold.woff">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="covers.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-  <div class="page-background" id="pageBackground"></div>
-  <div class="page-overlay"></div>
-
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <a class="logo" href="#home">Tomaz.dev</a>
-      <nav class="navigation" aria-label="Menu principal">
-        <a href="#home">Início</a>
-        <a href="#projects">Projetos</a>
-        <a href="#about">Sobre</a>
-        <a href="#contact">Contato</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home" aria-labelledby="heroTitle">
-      <div class="container hero-content">
-        <span class="eyebrow">Desenvolvedor Fullstack</span>
-        <h1 id="heroTitle">João Victor <span>Tomazelli</span></h1>
-        <p class="hero-copy">Sistemas completos com foco em backend, banco de dados e frontend — performance e arquitetura que resolvem problemas reais.</p>
-        <a class="btn primary-btn" href="#projects">Ver Projetos</a>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="aboutTitle">
-      <div class="container section-grid">
-        <div class="section-text">
-          <p class="section-label">Sobre</p>
-          <h2 id="aboutTitle">Resolvo desafios reais com precisão técnica.</h2>
-          <p>Como desenvolvedor fullstack, entrego soluções robustas que unem backend estruturado, bancos de dados inteligentes e interfaces modernas. Trabalho com JavaScript, TypeScript e C#, desenvolvendo aplicações com React e Angular, e conectando dados com Postgres, SQL Server e MySQL. Minha abordagem se concentra em arquitetura escalável, segurança, performance operacional e versionamento com Git.</p>
-          <ul>
-            <li><strong>Backend:</strong> APIs resilientes e serviços escaláveis.</li>
-            <li><strong>Banco de dados:</strong> modelagem eficiente e integridade dos dados.</li>
-            <li><strong>Arquitetura:</strong> sistemas coesos que funcionam em produção.</li>
-          </ul>
-        </div>
-        <div class="about-card">
-          <p class="about-highlight">Foco em valor real. Construção de sistemas que reduzem falhas, aceleram processos e dão controle total para equipes e gestores.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="projects" id="projects" aria-labelledby="projectsTitle">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-label">Projetos</p>
-          <h2 id="projectsTitle">Projetos em destaque no GitHub</h2>
-          <p class="section-intro">Uma seleção de aplicações autorais, com foco em regras de negócio, dados e experiências digitais completas.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card" data-project="gestor-agro" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto Gestor Agro" tabindex="0">
-            <div class="card-top">
-              <span class="project-tag green">Gestor Agro</span>
-            </div>
-            <h3>Gestão completa da propriedade rural</h3>
-            <p>Centraliza pecuária, agricultura, estoque e financeiro em um único painel estratégico para tomada de decisão rápida.</p>
-            <div class="project-meta">
-              <span>Permissões por usuário</span>
-              <span>Alertas de estoque</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="todo-system" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto TOmaz DOing" tabindex="0">
-            <div class="card-top">
-              <span class="project-tag yellow">TOmaz DOing</span>
-            </div>
-            <h3>Sistema de produtividade gamificado</h3>
-            <p>Organiza tarefas com um sistema de progresso que transforma foco em resultados mensuráveis.</p>
-            <div class="project-meta">
-              <span>Sistema de progresso</span>
-              <span>Organização de tarefas</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="tomaz-chips" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto TomazChips" tabindex="0">
-            <div class="card-top">
-              <span class="project-tag red">TomazChips</span>
-            </div>
-            <h3>Controle digital de fichas de poker</h3>
-            <p>Aplicativo mobile-first para gerenciar partidas presenciais, apostas, potes e saldos com consistência contábil.</p>
-            <div class="project-meta">
-              <span>Node.js</span>
-              <span>MySQL</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="golaco" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto GOLAÇO!score" tabindex="0">
-            <div class="card-top"><span class="project-tag purple">GOLAÇO!score</span></div>
-            <h3>Gestão e ranking para partidas</h3>
-            <p>Sistema instalável para futebol, futsal e society, com times automáticos, placar, estatísticas, temporadas e MVP.</p>
-            <div class="project-meta"><span>PWA</span><span>Express</span></div>
-          </article>
-
-          <article class="project-card" data-project="brickscore" role="button" aria-expanded="false" aria-controls="projectModal" aria-label="Abrir detalhes do projeto BrickScore" tabindex="0">
-            <div class="card-top"><span class="project-tag orange">BrickScore</span></div>
-            <h3>Plataforma fullstack de pontuação</h3>
-            <p>Aplicação web com API Express e persistência em MySQL para registrar e acompanhar pontuações.</p>
-            <div class="project-meta"><span>JavaScript</span><span>MySQL</span></div>
-          </article>
-        </div>
-        <div class="projects-footer">
-          <a class="btn ghost-btn" href="https://github.com/tomazelli-jv?tab=repositories" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> Ver todos os repositórios</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contactTitle">
-      <div class="container contact-card">
-        <p class="section-label">Contato</p>
-        <h2 id="contactTitle">Vamos construir algo relevante?</h2>
-        <p>Estou disponível para projetos que exigem sistemas confiáveis, integração de dados e experiências digitais de alto desempenho.</p>
-        <div class="contact-actions">
-          <a class="btn secondary-btn" href="mailto:contato@tomaz.dev">Enviar mensagem</a>
-          <a class="btn ghost-btn" href="https://wa.me/5511999999999" target="_blank" rel="noreferrer">WhatsApp</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="social-floating" aria-label="Redes sociais">
-    <a href="https://www.linkedin.com/in/tomazelli?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-    <a href="https://github.com/tomazelli-jv" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-    <a href="https://wa.me/5563992330987" target="_blank" rel="noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <a href="https://www.instagram.com/tomazelli.dev/" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 44 34"><path d="m11.5 8-9 9 9 9M32.5 8l9 9-9 9M26 3l-8 28" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M20.52 3.46A11.86 11.86 0 0 0 12.04 0C5.47 0 .13 5.33.13 11.9c0 2.1.55 4.14 1.59 5.95L.03 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01A11.92 11.92 0 0 0 23.95 11.9c0-3.18-1.2-6.2-3.43-8.44zM12.04 21.8c-1.77 0-3.51-.47-5.04-1.4l-.36-.21-3.74.98 1-3.64-.23-.38a9.9 9.9 0 0 1-1.53-5.25C2.14 6.45 6.58 2 12.04 2s9.89 4.44 9.89 9.9c0 5.46-4.43 9.9-9.9 9.9zM17.46 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.49a9.15 9.15 0 0 1-1.67-2.07c-.17-.29-.01-.46.14-.61l.44-.52c.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52l-.92-2.21c-.24-.58-.49-.5-.68-.51h-.57c-.19 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.07 4.49.71.3 1.26.49 1.69.62.7.22 1.35.19 1.86.11.57-.09 1.76-.73 2.01-1.42.24-.7.24-1.29.17-1.41-.08-.12-.27-.2-.57-.35z"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .55a11.74 11.74 0 0 0-3.71 22.88c.59.11.8-.26.8-.57v-2.23c-3.27.71-3.96-1.38-3.96-1.38-.53-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.09 1.8 1.21 1.8 1.21 1.05 1.79 2.75 1.27 3.43.97.1-.76.41-1.27.75-1.57-2.61-.3-5.35-1.3-5.35-5.8 0-1.28.46-2.33 1.21-3.15-.12-.29-.52-1.49.12-3.11 0 0 .99-.31 3.23 1.21a11.22 11.22 0 0 1 5.88 0c2.23-1.52 3.22-1.21 3.22-1.21.64 1.62.24 2.82.12 3.11a4.54 4.54 0 0 1 1.21 3.15c0 4.52-2.75 5.5-5.37 5.79.42.37.8 1.08.8 2.18v3.27c0 .31.21.69.81.57A11.74 11.74 0 0 0 12 .55Z"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45H16.9v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.73 3.73 0 0 1 3.36-1.85c3.6 0 4.27 2.36 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5.7"/><circle cx="12" cy="12" r="4.65"/></g><circle cx="18.1" cy="5.9" r="1.35" fill="currentColor"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" d="M12 4v16M4 12h16"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M10 0h4v7h3v3h7v4h-7v3h-3v7h-4v-7H7v-3H0v-4h7V7h3z"/></symbol>
+</svg>
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header><div class="wrap top">
+  <a class="brand" href="#inicio" aria-label="Tomaz.dev, início"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg><span>Tomaz<span class="accent">.dev</span></span></a>
+  <nav id="nav" aria-label="Navegação principal">
+    <a href="#inicio" aria-current="location">Início</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a>
+  </nav>
+  <div class="top-actions">
+    <a target="_blank" rel="noopener noreferrer" class="btn outline" aria-label="WhatsApp" href="https://wa.me/5563992330987"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+    <button type="button" id="menu" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Tomaz.dev</p>
-    </div>
-  </footer>
-
-  <div class="modal-overlay" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
-    <div class="modal-window">
-      <button class="modal-close" id="modalClose" aria-label="Fechar modal">×</button>
-      <span class="modal-tag" id="modalTag"></span>
-      <h3 id="modalTitle"></h3>
-      <p id="modalDescription"></p>
-      <div class="modal-details">
-        <div>
-          <h4>Tecnologias</h4>
-          <p id="modalTech"></p>
-        </div>
-        <div>
-          <h4>Problemas resolvidos</h4>
-          <ul id="modalProblems"></ul>
-        </div>
+</div></header>
+<main id="principal">
+  <section class="hero wrap" id="inicio" aria-labelledby="title">
+    <div class="hero-text">
+      <p class="role">Desenvolvedor full stack &amp; QA</p>
+      <h1 id="title">João Victor<br>Tomazelli<span class="accent">.</span></h1>
+      <p class="intro">Crio sites e sistemas sob medida e automatizo testes para encontrar falhas antes da entrega.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projetos"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Ver projetos</a>
+        <div class="socials"><a href="https://github.com/tomazelli-jv" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#git"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/tomazelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#in"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/tomazelli.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg><span>Instagram</span></a></div>
       </div>
-      <a class="btn primary-btn modal-repository" id="modalRepository" href="#" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> Ver código no GitHub</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="matrix"></div><div class="glow"></div>
+      <div class="sparkles"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><svg class="icon" aria-hidden="true"><use href="#spark"/></svg></div>
+      <img src="assets/terminal.webp" alt="" width="1402" height="1122" fetchpriority="high">
+    </div>
+  </section>
+  <section class="wrap ruled" id="projetos" aria-labelledby="work">
+    <div class="section-top"><h2 id="work">Projetos em destaque<span class="accent">.</span></h2>
+      <button class="more" aria-expanded="false" aria-controls="other-projects" id="toggle"><span>Ver todos</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+<div class="grid">
+<article class="card">
+  <div aria-hidden="true" class="cover os"><div class="scene"><svg class="movie" viewBox="0 0 600 408" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect width="600" height="420" rx="14" fill="#f5f7fc"/><path fill="#19204a" d="M0 0H145V420H0z"/><path fill="#9399ff" d="M20 23h29l-9 9H20zm0 12h16l-9 9h-7z"/><text x="55" y="41" font-weight="bold" font-size="21" fill="white">Gestor</text><rect x="10" width="125" height="34" y="80" rx="7" fill="#5559e2"/><g transform="translate(20 101)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="white">Visão geral</text></g><g transform="translate(20 142)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Comercial</text></g><g transform="translate(20 183)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Clientes</text></g><g transform="translate(20 224)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Propostas</text></g><g transform="translate(20 265)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Serviços</text></g><g transform="translate(20 306)"><rect width="11" height="11" y="-10" fill="none" rx="2" stroke="#c1cbf6" stroke-width="1.8"/><text x="22" font-size="12" fill="#C6CDE5">Financeiro</text></g><g fill="#151d43"><text x="169" y="37" font-size="20" font-weight="bold">Visão geral</text><text x="169" y="60" font-size="12" fill="#697190">Ordens de serviço</text><rect x="454" y="23" width="117" height="32" rx="8" fill="#595cee"/><text x="470" y="44" font-size="13" fill="white">+ Nova ordem</text><g transform="translate(169 87)"><rect width="130" height="77" fill="white" stroke="#e4e6ef" rx="8"/><text x="13" y="23" font-size="12" fill="#63708c">Em aberto</text><text x="13" y="58" font-size="28" font-weight="bold">18</text><circle cx="105" cy="49" r="12" fill="#fff0e2"/><path d="M100 49l4 4 6-7" stroke="#d78f32" stroke-width="2.3" fill="none"/></g><g transform="translate(310 87)"><rect width="130" height="77" fill="white" stroke="#e4e6ef" rx="8"/><text x="13" y="23" font-size="12" fill="#63708c">Em execução</text><text x="13" y="58" font-size="28" font-weight="bold">12</text><circle cx="105" cy="49" r="12" fill="#e3e7ff"/><path d="M100 49l4 4 6-7" stroke="#6672ff" stroke-width="2.3" fill="none"/></g><g transform="translate(451 87)"><rect width="130" height="77" fill="white" stroke="#e4e6ef" rx="8"/><text x="13" y="23" font-size="12" fill="#63708c">Concluídas</text><text x="13" y="58" font-size="28" font-weight="bold">36</text><circle cx="105" cy="49" r="12" fill="#dcfaef"/><path d="M100 49l4 4 6-7" stroke="#22aa82" stroke-width="2.3" fill="none"/></g><rect x="169" y="180" width="412" height="203" rx="8" fill="white" stroke="#e4e6ef"/><text x="186" y="206" font-size="15" font-weight="bold">Desempenho comercial</text><text x="477" y="206" font-size="11" fill="#777f92">Últimos 7 dias</text>
+<path d="M188 237h372M188 273h372M188 309h372M188 345h372" stroke="#d6dced" fill="none" stroke-dasharray="4 4"/><path d="M188 327Q213 325 241 293T290 287T349 264T400 258T454 250T516 236T560 219V345H188Z" fill="#e7eaff"/><path d="M188 327Q213 325 241 293T290 287T349 264T400 258T454 250T516 236T560 219" stroke="#5655ef" stroke-width="4" fill="none"/><circle cx="560" cy="219" r="5" fill="#5655ef"/><text font-size="11" x="190" y="364" fill="#78809f" word-spacing="36">Seg Ter Qua Qui Sex Sáb Dom</text></g></svg></div></div>
+  <h3><button data-project="os" aria-label="Ver detalhes de Gestor OS">Gestor OS<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+  <p>Orçamentos, ordens de serviço e cobranças no mesmo sistema.</p>
+</article>
+<article class="card">
+  <div aria-hidden="true" class="cover mirante"><div class="scene"><div class="mirante-name"><img src="assets/mirante-logo.webp" width="670" height="670" alt="" loading="lazy"></div></div></div>
+  <h3><button data-project="mirante" aria-label="Ver detalhes de Mirante">Mirante<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+  <p>Uma visita à espetaria pelo celular, dos pratos à rota de chegada.</p>
+</article>
+<article class="card">
+  <div aria-hidden="true" class="cover brick"><div class="scene"><svg class="movie" viewBox="0 0 320 610" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="320" height="610" fill="#060607" rx="41"/><rect x="5" y="6" width="310" height="598" fill="#141415" rx="37"/><rect x="113" y="12" width="94" height="24" rx="12" fill="black"/><text x="32" y="31" font-size="13" font-weight="bold">9:41</text><path d="M243 28h4v-5h-4zm7 0h4v-8h-4zm7 0h4V17h-4zm10-10h19v10h-19z"/><text x="24" y="78" fill="#fbfaf6" font-size="38" font-weight="bold" letter-spacing="-1.8">BRICK<tspan fill="#ff761f">!</tspan>score</text><circle cx="276" cy="66" r="15" fill="#ff771f"/><text x="271" y="72" font-weight="bold" fill="black">T</text>
+<rect x="20" y="100" width="280" height="155" rx="18" fill="#252322"/><text x="36" y="129" font-size="10.5" letter-spacing="1" fill="#ff952f">TEMPORADA 2026</text><text x="36" y="161" font-weight="bold" font-size="23">Resumo de hoje</text><rect x="36" y="192" width="246" height="42" rx="21" fill="#ff761b"/><text x="93" y="218" font-size="15" font-weight="bold" fill="black">+ Registrar partida</text>
+<text x="22" y="293" font-size="20" font-weight="bold">Ranking rápido</text><g transform="translate(23 312)"><rect width="274" height="50" rx="10" fill="#252526"/><text x="14" y="31" fill="#ff7c1f">1</text><circle cx="53" cy="24" r="15" fill="#594337"/><text x="47" y="30">R</text><text x="85" y="31" font-weight="bold">Rafael</text><text x="210" y="31">24 pts</text></g><g transform="translate(23 370)"><rect width="274" height="50" rx="10" fill="#252526"/><text x="14" y="31" fill="#ff7c1f">2</text><circle cx="53" cy="24" r="15" fill="#594337"/><text x="47" y="30">M</text><text x="85" y="31" font-weight="bold">Marcos</text><text x="210" y="31">21 pts</text></g><g transform="translate(23 428)"><rect width="274" height="50" rx="10" fill="#252526"/><text x="14" y="31" fill="#ff7c1f">3</text><circle cx="53" cy="24" r="15" fill="#594337"/><text x="47" y="30">P</text><text x="85" y="31" font-weight="bold">Pedro</text><text x="210" y="31">18 pts</text></g><g transform="translate(23 486)"><rect width="274" height="50" rx="10" fill="#252526"/><text x="14" y="31" fill="#ff7c1f">4</text><circle cx="53" cy="24" r="15" fill="#594337"/><text x="47" y="30">A</text><text x="85" y="31" font-weight="bold">Arthur</text><text x="210" y="31">15 pts</text></g></svg></div></div>
+  <h3><button data-project="brick" aria-label="Ver detalhes de BRICK!score">BRICK!score<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+  <p>Resultados e ranking de basquete atualizados a cada partida.</p>
+</article>
+</div><div id="other-projects" hidden class="grid">
+<article class="card">
+  <div aria-hidden="true" class="cover qa"><div class="scene"><svg class="movie" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect width="600" height="400" rx="10" fill="#161623"/><path d="M0 50h600" stroke="#49485a"/><g fill="#9086aa"><circle r="6" cx="24" cy="25"/><circle r="6" cx="44" cy="25"/><circle r="6" cx="64" cy="25"/></g><text x="255" y="32" fill="#c6c5da" font-size="16">QA Studio</text><text x="30" y="108" font-size="27" font-weight="bold">Execução de testes</text><text x="456" y="104" fill="#ac9cf7">Chromium</text><g transform="translate(30 137)"><rect width="540" height="52" rx="7" fill="#262539"/><path d="M15 24l9 9 14-16" fill="none" stroke="#74efbc" stroke-width="4"/><text x="56" y="33" font-size="19">Página inicial</text><text x="432" y="31" fill="#74efbc">Aprovado</text></g><g transform="translate(30 199)"><rect width="540" height="52" rx="7" fill="#262539"/><path d="M15 24l9 9 14-16" fill="none" stroke="#74efbc" stroke-width="4"/><text x="56" y="33" font-size="19">Título da janela</text><text x="432" y="31" fill="#74efbc">Aprovado</text></g><g transform="translate(30 261)"><rect width="540" height="52" rx="7" fill="#262539"/><path d="M15 24l9 9 14-16" fill="none" stroke="#74efbc" stroke-width="4"/><text x="56" y="33" font-size="19">Menu de navegação</text><text x="432" y="31" fill="#74efbc">Aprovado</text></g><g transform="translate(30 323)"><rect width="540" height="52" rx="7" fill="#262539"/><path d="M15 24l9 9 14-16" fill="none" stroke="#74efbc" stroke-width="4"/><text x="56" y="33" font-size="19">Botão de cadastro</text><text x="432" y="31" fill="#74efbc">Aprovado</text></g></svg></div></div>
+  <h3><button data-project="qa" aria-label="Ver detalhes de QA Studio">QA Studio<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+  <p>Casos de teste, execuções e histórico de resultados no Windows.</p>
+</article>
+<article class="card">
+  <div aria-hidden="true" class="cover agro"><div class="scene"><svg class="movie" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><g transform="translate(0 16)"><path d="M294 153c-38 0-59-28-59-65 47 3 64 22 59 65zm9-8c-6-51 18-76 66-82-3 52-27 75-66 82z"/><text x="300" y="240" font-size="74" font-weight="bold" text-anchor="middle" letter-spacing="-4">Gestor Agro</text></g></svg></div></div>
+  <h3><button data-project="agro" aria-label="Ver detalhes de Gestor Agro">Gestor Agro<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+  <p>Controle de estoque, produção e finanças da propriedade rural.</p>
+</article>
+<article class="card">
+  <div aria-hidden="true" class="cover doing"><div class="scene"><svg class="movie" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect width="600" height="400" fill="#f7f6f3" rx="10"/><text x="24" y="50" font-weight="bold" fill="#202128" font-size="24">TOmaz DOing</text><rect x="475" y="20" width="100" height="36" fill="#292828" rx="8"/><text x="490" y="44" font-size="14">+ Tarefa</text><g transform="translate(18 93)"><rect width="178" height="272" fill="#eae7ff" rx="8"/><text x="16" y="35" font-size="18" font-weight="bold" fill="#313136">A fazer</text><g transform="translate(9 55)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#b29bfe"/><text x="12" y="53" font-size="16" fill="#1c1e26">Revisar textos</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g><g transform="translate(9 162)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#b29bfe"/><text x="12" y="53" font-size="16" fill="#1c1e26">Criar o menu</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g></g><g transform="translate(208 93)"><rect width="178" height="272" fill="#ffebc5" rx="8"/><text x="16" y="35" font-size="18" font-weight="bold" fill="#313136">Fazendo</text><g transform="translate(9 55)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#ffb23e"/><text x="12" y="53" font-size="16" fill="#1c1e26">Definir cores</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g><g transform="translate(9 162)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#ffb23e"/><text x="12" y="53" font-size="16" fill="#1c1e26">Testar botões</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g></g><g transform="translate(398 93)"><rect width="178" height="272" fill="#ceefea" rx="8"/><text x="16" y="35" font-size="18" font-weight="bold" fill="#313136">Concluído</text><g transform="translate(9 55)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#4ac3ab"/><text x="12" y="53" font-size="16" fill="#1c1e26">Nova marca</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g><g transform="translate(9 162)"><rect width="160" height="95" rx="7" fill="white"/><rect x="12" y="13" width="52" height="9" rx="4" fill="#4ac3ab"/><text x="12" y="53" font-size="16" fill="#1c1e26">Ajustar fontes</text><path d="M12 70h75" stroke="#e0e1e6" stroke-width="5"/></g></g></svg></div></div>
+  <h3><button data-project="doing" aria-label="Ver detalhes de TOmaz DOing">TOmaz DOing<span class="opener"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+  <p>Organização de tarefas por prioridade e acompanhamento do progresso.</p>
+</article>
+</div>
+
+  </section>
+  <section class="wrap ruled about" id="sobre" aria-labelledby="me">
+    <div>
+    <h2 id="me">Sobre mim<span class="accent">.</span></h2>
+    <p>Sou João Victor Tomazelli, desenvolvedor full stack e analista de QA em Araguaína, Tocantins. Trabalho com sistemas de gestão e faço testes manuais e automatizados.</p>
+    <p>Gosto de começar acompanhando uma tarefa de ponta a ponta. Num orçamento, por exemplo, quero entender quem aprova, o que muda se o cliente pedir um desconto e como a equipe confere o valor na hora de cobrar. Essas perguntas orientam o que construo e o que testo.</p>
+    <button class="text-link" data-project="qa">Conheça o QA Studio <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+    <dl class="tech">
+      <div><dt>Front-end</dt><dd>React, TypeScript, JavaScript</dd></div>
+      <div><dt>Back-end</dt><dd>C#, ASP.NET Core, Node.js</dd></div>
+      <div><dt>Dados</dt><dd>PostgreSQL, MySQL, SQLite</dd></div>
+      <div><dt>Ferramentas</dt><dd>Git, GitHub, VS Code</dd></div>
+      <div><dt>Qualidade</dt><dd>Playwright e testes manuais</dd></div>
+    </dl>
+  </section>
+  <section class="wrap ruled contact" id="contato" aria-labelledby="talk">
+     <div><h2 id="talk">Vamos conversar<span class="accent">?</span></h2>
+     <p>Tem um projeto em mente ou uma vaga na equipe? Me conte o que você está buscando.</p></div>
+     <div class="touch"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/5563992330987"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Falar no WhatsApp</a>
+     <div class="socials"><a href="https://github.com/tomazelli-jv" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#git"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/tomazelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#in"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/tomazelli.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg><span>Instagram</span></a></div></div>
+  </section>
+</main>
+<footer class="wrap ruled"><a class="brand" href="#inicio" aria-label="Tomaz.dev, início"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg><span>Tomaz<span class="accent">.dev</span></span></a><small>© 2026 João Victor Tomazelli</small></footer>
+<dialog id="detail" aria-labelledby="case-title">
+  <div class="modal-inner">
+    <button class="close" aria-label="Fechar projeto" autofocus><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    <div id="case-cover" aria-hidden="true"></div>
+    <div class="case-info">
+      <p id="case-type" class="role"></p>
+      <h2 id="case-title"></h2>
+      <p id="case-text"></p>
+      <p id="case-example"></p>
+      <ul id="case-tech" aria-label="Tecnologias"></ul>
+      <div class="case-actions"><a class="btn primary" href="https://wa.me/5563992330987" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Falar sobre o projeto</a>
+        <a class="btn outline" id="repo" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>Ver código</a></div>
     </div>
   </div>
+</dialog>
 </body>
 </html>
